@@ -1,0 +1,22 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Runtime & Generated Honeypot Artifacts
+honeypot.db
+honeypot.db-wal
+honeypot.db-shm
+honeypot_rsa.key
+*.key
+.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
