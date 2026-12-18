@@ -113,6 +113,7 @@ class WebDemoServer:
 
         self._sessions: Dict[str, _WebShellSession] = {}
         self._demo_lock = asyncio.Lock()
+        self._demo_task: Optional[asyncio.Task[None]] = None
         self._runner: Optional[web.AppRunner] = None
         self._site: Optional[web.TCPSite] = None
         self._cleanup_task: Optional[asyncio.Task[None]] = None
@@ -240,8 +241,25 @@ class WebDemoServer:
                 "cwd": fs.cwd,
                 "depth": fs.current_depth,
                 "keyring": sorted(fs.keyring),
+                "exits": self._get_room_exits(fs),
             }
         )
+
+    def _get_room_exits(self, fs: DungeonFilesystem) -> List[Dict[str, Any]]:
+        room = fs.rooms.get(fs.cwd)
+        if not room:
+            return []
+        exits: List[Dict[str, Any]] = []
+        for name in sorted(room.subdirs.keys()):
+            sub = fs.rooms.get(room.subdirs[name])
+            exits.append(
+                {
+                    "name": name,
+                    "locked": bool(sub and sub.is_locked),
+                    "required_key": sub.required_key if sub else None,
+                }
+            )
+        return exits
 
     async def _handle_session_exec(self, request: web.Request) -> web.Response:
         try:
@@ -312,6 +330,7 @@ class WebDemoServer:
                 "cwd": res.cwd,
                 "depth": res.depth,
                 "keyring": sorted(sess.shell.fs.keyring),
+                "exits": self._get_room_exits(sess.shell.fs),
                 "canary_triggered": res.canary_triggered,
                 "trap_triggered": res.trap_triggered,
                 "closed": res.should_exit,
@@ -345,7 +364,7 @@ class WebDemoServer:
         )
         try:
             for cmd in bot["commands"]:
-                await asyncio.sleep(0.12)
+                await asyncio.sleep(0.45)
                 res = await shell.execute(cmd, stream_cb=None)
                 await self.telemetry.record_command(
                     session_id=session_id,
@@ -395,33 +414,19 @@ class WebDemoServer:
                         buf += chunk
 
     async def _handle_demo_run(self, request: web.Request) -> web.Response:
-        if self._demo_lock.locked():
-            return web.json_response({"error": "Safe bot demo is already running."}, status=409)
+        if self._demo_task is not None and not self._demo_task.done():
+            return web.json_response({"error": "Bot attack wave is already in progress."}, status=409)
 
-        async with self._demo_lock:
-            mode_used = "in_memory"
-            # Run in-memory simulated bots with distinct attacker IPs so the Hall of Shame leaderboard
-            # showcases multiple ranked attacker IPs immediately; also verify live SSH if active.
-            if self.ssh_port is not None:
-                try:
-                    await asyncio.gather(*(self._run_ssh_bot(_DEMO_BOTS[0]) for _ in range(1)))
-                    await asyncio.gather(*(self._run_simulated_bot_in_memory(b) for b in _DEMO_BOTS[1:]))
-                    mode_used = "ssh+in_memory"
-                except Exception:
-                    await asyncio.gather(*(self._run_simulated_bot_in_memory(b) for b in _DEMO_BOTS))
-            else:
+        async def _run_wave() -> None:
+            async with self._demo_lock:
                 await asyncio.gather(*(self._run_simulated_bot_in_memory(b) for b in _DEMO_BOTS))
 
-        snap = await self.telemetry.get_dashboard_snapshot(event_limit=15, leaderboard_limit=10)
+        self._demo_task = asyncio.create_task(_run_wave())
         return web.json_response(
             {
                 "ok": True,
-                "mode": mode_used,
+                "started": True,
                 "bots_simulated": len(_DEMO_BOTS),
-                "total_sessions": snap.total_sessions,
-                "total_commands": snap.total_commands,
-                "total_canaries": snap.total_canaries,
-                "total_traps": snap.total_traps,
             }
         )
 

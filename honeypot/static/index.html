@@ -6,9 +6,9 @@
   <title>Honeypot Dungeon — Interactive SSH Trap &amp; Arcade Telemetry</title>
   <style>
     :root {
-      --bg-deep: #070b14;
-      --bg-card: #101829;
-      --bg-panel: #0b1120;
+      --bg-deep: #060913;
+      --bg-card: #0f172a;
+      --bg-panel: #090e1c;
       --border: #1e293b;
       --text: #e2e8f0;
       --muted: #94a3b8;
@@ -28,26 +28,26 @@
     body {
       margin: 0;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #131c33 0%, var(--bg-deep) 60%);
+      background: radial-gradient(circle at top, #17153b 0%, var(--bg-deep) 60%);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 40px;
+      padding: 20px 16px 40px;
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .card {
-      background: rgba(16, 24, 41, 0.92);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px 22px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      padding: 18px 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
 
     .hero-top {
@@ -56,29 +56,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
       margin: 0;
       font-size: 1.45rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.01em;
-      color: #f8fafc;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .badge-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .subtitle { margin: 4px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pill {
       display: inline-flex;
@@ -86,35 +78,25 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       border: 1px solid rgba(56, 189, 248, 0.35);
       background: rgba(56, 189, 248, 0.08);
       color: var(--cyan);
     }
-
-    .pill.live {
-      border-color: rgba(52, 211, 153, 0.4);
-      background: rgba(52, 211, 153, 0.1);
-      color: var(--green);
-    }
+    .pill.live { border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.1); color: var(--green); }
 
     .notice {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
       color: #fde68a;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      margin-bottom: 16px;
+      padding: 9px 14px;
+      font-size: 0.83rem;
+      margin-bottom: 14px;
     }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     input[type="text"] {
       background: var(--bg-panel);
@@ -122,101 +104,91 @@
       color: var(--text);
       border-radius: 8px;
       padding: 10px 13px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
-
-    input[type="text"]:focus {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
-    }
+    input[type="text"]:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
 
     button {
       border: none;
       border-radius: 8px;
       padding: 10px 16px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
       transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
     }
-
     button:active { transform: translateY(1px); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-
     .btn-primary { background: var(--blue); }
     .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
-
-    .btn-demo { background: var(--purple); }
+    .btn-demo { background: var(--purple); box-shadow: 0 0 18px rgba(139, 92, 246, 0.35); }
     .btn-demo:hover:not(:disabled) { background: var(--purple-hover); }
-
-    .btn-ghost {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-    }
+    .btn-ghost { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
     .btn-ghost:hover:not(:disabled) { background: #334155; }
 
-    .status-line {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: var(--cyan);
-      min-height: 20px;
-    }
+    .status-line { margin-top: 10px; font-size: 0.84rem; color: var(--cyan); min-height: 20px; }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    .kpi {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
+    .alert-banner {
+      display: none;
+      padding: 10px 16px;
       border-radius: 10px;
-      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      animation: pulseGlow 0.8s ease-in-out;
+    }
+    .alert-banner.canary {
+      display: block;
+      background: rgba(248, 113, 113, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      color: #fecaca;
+    }
+    .alert-banner.trap {
+      display: block;
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.6);
+      color: #fde68a;
+    }
+    .alert-banner.unlock {
+      display: block;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.6);
+      color: #a7f3d0;
     }
 
-    .kpi-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    @keyframes pulseGlow {
+      0% { transform: scale(0.99); opacity: 0.5; }
+      50% { transform: scale(1.005); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .kpi-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
     .kpi-val.green { color: var(--green); }
     .kpi-val.red { color: var(--red); }
     .kpi-val.amber { color: var(--amber); }
 
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    .main-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 980px) { .main-grid { grid-template-columns: 1fr; } }
 
     .panel-title {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 0 0 12px;
-      font-size: 1rem;
+      margin: 0 0 10px;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #f1f5f9;
-    }
-
-    .meta-tags {
-      display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
-      color: var(--muted);
+      gap: 8px;
     }
 
+    .meta-tags { display: flex; gap: 6px; flex-wrap: wrap; font-size: 0.76rem; color: var(--muted); }
     .tag {
       background: #0f172a;
       border: 1px solid #334155;
@@ -225,60 +197,87 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
-    .terminal-box {
-      background: #050811;
+    /* Live Dungeon Map */
+    .map-box {
+      background: #060b16;
       border: 1px solid #1e293b;
       border-radius: 10px;
-      padding: 14px;
-      height: 360px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .map-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+    .path-node {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .path-node.current {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--green);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+    .exits-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+    .exit-btn {
+      background: #111b30;
+      border: 1px solid #2b3b5c;
+      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      cursor: pointer;
+    }
+    .exit-btn:hover { border-color: var(--cyan); color: #fff; }
+    .exit-btn.locked { border-color: rgba(248, 113, 113, 0.5); color: #fca5a5; }
+    .keyring-row { margin-top: 8px; font-size: 0.78rem; color: var(--amber); font-family: ui-monospace, monospace; }
+
+    .terminal-box {
+      background: #040710;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      height: 290px;
       overflow-y: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.45;
       white-space: pre-wrap;
       word-break: break-word;
       color: #cbd5e1;
     }
-
     .term-cmd { color: #38bdf8; font-weight: 600; }
     .term-canary { color: #f87171; }
     .term-trap { color: #fbbf24; }
     .term-info { color: #34d399; }
 
-    .term-input-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .term-input-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
     .prompt-label {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--green);
       white-space: nowrap;
     }
+    .term-input-row input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; }
 
-    .term-input-row input {
-      flex: 1;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86rem;
-    }
-
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
+    .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
     .chip {
       background: #131d33;
       border: 1px solid #2b3a55;
       color: #cbd5e1;
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       cursor: pointer;
     }
@@ -286,61 +285,43 @@
     .chip.canary { border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
     .chip.trap { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; }
 
-    .tables-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.83rem;
-    }
-
+    .tables-stack { display: flex; flex-direction: column; gap: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
     th {
       text-align: left;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 6px 8px;
       border-bottom: 1px solid var(--border);
     }
-
     td {
       padding: 7px 8px;
       border-bottom: 1px solid rgba(30, 41, 59, 0.6);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       vertical-align: top;
     }
-
     .badge-canary {
       background: rgba(248, 113, 113, 0.15);
       color: var(--red);
       border: 1px solid rgba(248, 113, 113, 0.4);
       padding: 2px 7px;
       border-radius: 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
     }
-
     .badge-trap {
       background: rgba(251, 191, 36, 0.15);
       color: var(--amber);
       border: 1px solid rgba(251, 191, 36, 0.4);
       padding: 2px 7px;
       border-radius: 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
     }
-
-    .badge-explore {
-      color: var(--green);
-      font-size: 0.75rem;
-    }
-
+    .badge-explore { color: var(--green); font-size: 0.74rem; }
     .empty-row { color: var(--muted); text-align: center; padding: 14px 8px; font-family: inherit; }
   </style>
 </head>
@@ -349,8 +330,8 @@
     <div class="card">
       <div class="hero-top">
         <div>
-          <h1>Honeypot Dungeon — Interactive SSH Trap &amp; Arcade Telemetry</h1>
-          <p class="subtitle">Traps unauthorized SSH intruders in an endless procedural Linux dungeon while logging telemetry live.</p>
+          <h1>HONEYPOT DUNGEON // CYBER-ARCADE SSH TRAP</h1>
+          <p class="subtitle">Lures SSH intruders into a procedural Linux dungeon maze while logging telemetry live.</p>
         </div>
         <div class="badge-row">
           <span class="pill">Cybersecurity Demo UI</span>
@@ -363,13 +344,15 @@
       </div>
 
       <div class="controls">
-        <input id="usernameInput" type="text" value="admin" placeholder="SSH username (e.g. admin, root)" style="width: 220px;" />
+        <input id="usernameInput" type="text" value="admin" placeholder="SSH username (e.g. admin, root)" style="width: 210px;" />
         <button id="launchBtn" class="btn-primary" onclick="startBrowserSession()">Launch Trapped Shell</button>
         <button id="demoBtn" class="btn-demo" onclick="runSafeBotDemo()">Run Safe Bot Demo</button>
         <button id="clearBtn" class="btn-ghost" onclick="clearLogs()">Clear Demo Logs</button>
       </div>
-      <div id="statusLine" class="status-line">Ready. Click "Launch Trapped Shell" to explore yourself, or "Run Safe Bot Demo" to simulate 3 attackers.</div>
+      <div id="statusLine" class="status-line">Ready. Click "Launch Trapped Shell" to explore, or "Run Safe Bot Demo" to watch 3 bots attack live.</div>
     </div>
+
+    <div id="alertBanner" class="alert-banner"></div>
 
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-label">Total Sessions</div><div id="kpiSessions" class="kpi-val">0</div></div>
@@ -382,7 +365,7 @@
     <div class="main-grid">
       <div class="card">
         <div class="panel-title">
-          <span>Interactive Trapped SSH Terminal</span>
+          <span>Live Dungeon Map &amp; Trapped Shell</span>
           <div class="meta-tags">
             <span class="tag" id="tagCwd">CWD: /home/admin</span>
             <span class="tag" id="tagDepth">Depth: L2</span>
@@ -390,11 +373,19 @@
           </div>
         </div>
 
+        <div class="map-box">
+          <div id="mapPath" class="map-path"><span class="path-node current">/home/admin</span></div>
+          <div id="exitsGrid" class="exits-grid">
+            <span style="color:var(--muted);font-size:0.78rem;">Launch a shell to reveal dungeon exits...</span>
+          </div>
+          <div id="keyringRow" class="keyring-row">Keyring: (empty)</div>
+        </div>
+
         <div id="terminalBox" class="terminal-box">Click "Launch Trapped Shell" above to step inside the honeypot as an intruder...</div>
 
         <div class="term-input-row">
           <span id="promptLabel" class="prompt-label">admin@prod-bastion-04:~$</span>
-          <input id="cmdInput" type="text" placeholder="Type a Linux command (e.g. ls -la, cat passwords.txt, cd /opt/vault)..." disabled />
+          <input id="cmdInput" type="text" placeholder="Type any Linux command (e.g. ls -la, cat passwords.txt, cd /opt/vault)..." disabled />
           <button id="sendBtn" class="btn-primary" onclick="sendCommand()" disabled>Send</button>
         </div>
 
@@ -453,12 +444,45 @@
 
   <script>
     let currentSessionId = null;
+    let alertTimer = null;
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function showAlert(msg, type) {
+      const el = document.getElementById("alertBanner");
+      el.textContent = msg;
+      el.className = "alert-banner " + type;
+      if (alertTimer) clearTimeout(alertTimer);
+      alertTimer = setTimeout(() => { el.className = "alert-banner"; }, 4000);
+    }
+
+    function renderDungeonMap(cwd, exits, keyring) {
+      const pathEl = document.getElementById("mapPath");
+      const parts = cwd === "/" ? ["/"] : cwd.split("/").filter(Boolean);
+      let html = '<span class="path-node">/</span>';
+      parts.forEach((p, idx) => {
+        const isLast = idx === parts.length - 1;
+        html += `<span style="color:#475569">→</span><span class="path-node ${isLast ? "current" : ""}">${escapeHtml(p)}</span>`;
+      });
+      pathEl.innerHTML = html;
+
+      const exitsEl = document.getElementById("exitsGrid");
+      const btns = [];
+      if (cwd !== "/") {
+        btns.push(`<button class="exit-btn" onclick="quickRun('cd ..')">⬆ .. (back)</button>`);
+      }
+      (exits || []).forEach((ex) => {
+        const cls = ex.locked ? "exit-btn locked" : "exit-btn";
+        const icon = ex.locked ? "🔒" : "📂";
+        const cmd = `cd ${ex.name}`;
+        btns.push(`<button class="${cls}" onclick="quickRun('${escapeHtml(cmd)}')">${icon} ${escapeHtml(ex.name)}</button>`);
+      });
+      exitsEl.innerHTML = btns.length ? btns.join("") : '<span style="color:var(--muted);font-size:0.78rem;">Dead end — use cd ..</span>';
+
+      document.getElementById("keyringRow").textContent =
+        keyring && keyring.length ? `Keyring: 🔑 ${keyring.join(", ")}` : "Keyring: (empty)";
     }
 
     function appendTerminal(text, cls = "") {
@@ -494,14 +518,14 @@
       const data = await res.json();
       currentSessionId = data.session_id;
 
-      const box = document.getElementById("terminalBox");
-      box.innerHTML = "";
+      document.getElementById("terminalBox").innerHTML = "";
       appendTerminal(data.banner.trim(), "term-info");
       document.getElementById("promptLabel").textContent = data.prompt.trim();
       document.getElementById("tagCwd").textContent = "CWD: " + data.cwd;
       document.getElementById("tagDepth").textContent = "Depth: L" + data.depth;
       document.getElementById("tagKeys").textContent = "Keys: " + data.keyring.length;
-      document.getElementById("statusLine").textContent = `Trapped shell active (session ${currentSessionId}). Try exploring or clicking quick commands below.`;
+      renderDungeonMap(data.cwd, data.exits, data.keyring);
+      document.getElementById("statusLine").textContent = `Trapped shell active (${currentSessionId}). Click rooms on the map or type commands below.`;
       setTerminalActive(true);
       refreshSnapshot();
     }
@@ -538,10 +562,19 @@
         appendTerminal(data.output, cls);
       }
 
+      if (data.canary_triggered) {
+        showAlert(`🚨 CANARY TRIGGERED: Intruder opened '${data.canary_triggered}'!`, "canary");
+      } else if (data.trap_triggered) {
+        showAlert(`⚡ WARDEN TRAP ACTIVATED: ${data.trap_triggered}`, "trap");
+      } else if (data.output && data.output.includes("vault door grinds open")) {
+        showAlert("🔓 SEALED VAULT UNLOCKED! Deeper dungeon chambers revealed.", "unlock");
+      }
+
       document.getElementById("promptLabel").textContent = data.prompt.trim();
       document.getElementById("tagCwd").textContent = "CWD: " + data.cwd;
       document.getElementById("tagDepth").textContent = "Depth: L" + data.depth;
       document.getElementById("tagKeys").textContent = "Keys: " + data.keyring.length;
+      renderDungeonMap(data.cwd, data.exits, data.keyring);
 
       if (data.closed) {
         setTerminalActive(false);
@@ -551,25 +584,22 @@
       refreshSnapshot();
     }
 
-    function quickRun(cmd) {
-      sendCommand(cmd);
-    }
+    function quickRun(cmd) { sendCommand(cmd); }
 
     async function runSafeBotDemo() {
       const btn = document.getElementById("demoBtn");
       btn.disabled = true;
-      document.getElementById("statusLine").textContent = "Running 3 simulated attacker bots (root, ubuntu, admin)...";
+      document.getElementById("statusLine").textContent = "Bot Attack Wave launched! Watch Active Sessions, Hall of Shame, and Live Feed update...";
       try {
         const res = await fetch("/api/demo/run", { method: "POST" });
         const data = await res.json();
         if (!res.ok) {
-          document.getElementById("statusLine").textContent = data.error || "Demo run failed.";
+          document.getElementById("statusLine").textContent = data.error || "Demo run already active.";
         } else {
-          document.getElementById("statusLine").textContent =
-            `Safe Bot Demo complete (${data.bots_simulated} bots). Total sessions: ${data.total_sessions}, Canaries: ${data.total_canaries}, Traps: ${data.total_traps}.`;
+          showAlert("👾 3 ATTACKER BOTS ENTERED THE DUNGEON! Watch telemetry live.", "trap");
         }
       } finally {
-        btn.disabled = false;
+        setTimeout(() => { btn.disabled = false; }, 1500);
         refreshSnapshot();
       }
     }
@@ -580,12 +610,11 @@
       setTerminalActive(false);
       document.getElementById("terminalBox").textContent = 'Logs cleared. Click "Launch Trapped Shell" or "Run Safe Bot Demo".';
       document.getElementById("statusLine").textContent = "Database reset to clean demo state.";
+      renderDungeonMap("/home/admin", [], []);
       refreshSnapshot();
     }
 
-    function fmtTime(ts) {
-      return new Date(ts * 1000).toLocaleTimeString([], { hour12: false });
-    }
+    function fmtTime(ts) { return new Date(ts * 1000).toLocaleTimeString([], { hour12: false }); }
 
     async function refreshSnapshot() {
       try {
@@ -658,9 +687,7 @@
             `;
           }).join("");
         }
-      } catch (err) {
-        // Ignore transient polling errors
-      }
+      } catch (err) {}
     }
 
     document.getElementById("cmdInput").addEventListener("keydown", (e) => {
@@ -668,7 +695,7 @@
     });
 
     refreshSnapshot();
-    setInterval(refreshSnapshot, 1200);
+    setInterval(refreshSnapshot, 600);
   </script>
 </body>
 </html>
